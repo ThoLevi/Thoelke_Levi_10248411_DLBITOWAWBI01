@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    # Microsoft SQL Server (per SSMS einsehbar). Per Umgebungsvariablen anpassbar.
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=projektmanager;encrypt=true;trustServerCertificate=true}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update   # Tabellen werden beim Start automatisch angelegt
+    open-in-view: false
+
+server:
+  port: 8080
