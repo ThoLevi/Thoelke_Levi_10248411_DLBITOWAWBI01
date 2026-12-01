@@ -1,0 +1,7 @@
+# Profil "h2": lokale Datei-Datenbank, es wird kein SQL Server benötigt.
+# Aktivieren mit Umgebungsvariable SPRING_PROFILES_ACTIVE=h2
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/projektmanager
+    username: sa
+    password:

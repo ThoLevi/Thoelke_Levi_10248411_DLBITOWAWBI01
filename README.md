@@ -29,6 +29,20 @@ für ein IT-Dienstleistungsunternehmen.
 
 ## Starten
 
+### Schnellstart ohne SQL Server (H2-Datei-Datenbank)
+
+Zum Ausprobieren, ohne SQL Server einzurichten. Die Daten bleiben in `backend/data/` erhalten.
+In IntelliJ in der Run-Konfiguration die Umgebungsvariable `SPRING_PROFILES_ACTIVE=h2` setzen, oder:
+
+```bash
+cd backend
+SPRING_PROFILES_ACTIVE=h2 mvn spring-boot:run
+```
+
+Danach das Frontend starten (Schritt 3 unten).
+
+### Mit SQL Server (Standard)
+
 Voraussetzungen: JDK 21, Maven, Node.js, SQL Server.
 
 1. Datenbank in SQL Server (z. B. über SQL Server Management Studio) anlegen:
@@ -41,6 +55,8 @@ Voraussetzungen: JDK 21, Maven, Node.js, SQL Server.
    DB_USER=sa DB_PASSWORD='<passwort>' mvn spring-boot:run
    ```
    Weitere Einstellungen über `DB_URL`, `DB_USER`, `DB_PASSWORD` (siehe `backend/src/main/resources/application.yml`).
+   Voraussetzung: TCP/IP ist im SQL Server Configuration Manager aktiviert (Port 1433), und SQL-Server-Authentifizierung ist erlaubt.
+   Bei einer benannten Instanz (z. B. SQLEXPRESS) `DB_URL=jdbc:sqlserver://localhost;instanceName=SQLEXPRESS;databaseName=projektmanager;encrypt=true;trustServerCertificate=true` setzen.
 3. Frontend starten:
    ```bash
    cd frontend
