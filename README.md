@@ -17,7 +17,7 @@ für ein IT-Dienstleistungsunternehmen.
 | User Story | Umsetzung |
 |---|---|
 | Admin: Benutzerkonten anlegen, Rollen vergeben | Seite „Benutzer“, `POST /api/users`, `PUT /api/users/{id}/role` |
-| Projektleiter: Projekte anlegen, bearbeiten, archivieren | Seite „Projekte“, `POST/PUT /api/projects`, `POST /api/projects/{id}/archive` |
+| Projektleiter: Projekte anlegen, bearbeiten, archivieren | Seite „Projekte“ (anlegen, archivieren), Projektseite → „Projekt bearbeiten“; `POST/PUT /api/projects`, `POST /api/projects/{id}/archive` |
 | Projektleiter: Mitarbeitende zuordnen | Projektseite → „Mitarbeitende“, `PUT /api/projects/{id}/members` |
 | Mitarbeitende: Aufgaben erstellen/bearbeiten | Projektseite → „Aufgaben“, `POST /api/projects/{id}/tasks`, `PUT /api/tasks/{id}` |
 | Mitarbeitende: Status ändern (offen, in Bearbeitung, erledigt) | Dropdown in der Aufgabenliste |

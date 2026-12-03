@@ -12,3 +12,6 @@ frontend/dist/
 *.iml
 .DS_Store
 backend/data/
+
+# Schriftliche Ausarbeitung nicht veröffentlichen (Plagiatsprüfung)
+abgabe/

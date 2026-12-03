@@ -14,6 +14,7 @@ export default function ProjectPage() {
   const [title, setTitle] = useState('')
   const [editing, setEditing] = useState<Task | null>(null)
   const [error, setError] = useState('')
+  const [edit, setEdit] = useState<{ name: string; description: string } | null>(null)
 
   async function load() {
     try {
@@ -39,6 +40,11 @@ export default function ProjectPage() {
     setEditing(null)
   })
 
+  const saveProject = () => run(async () => {
+    await api(`/projects/${id}`, 'PUT', edit)
+    setEdit(null)
+  })
+
   const toggleMember = (userId: number, on: boolean) => {
     const ids = new Set(project!.members.map((m) => m.id))
     if (on) ids.add(userId); else ids.delete(userId)
@@ -50,8 +56,29 @@ export default function ProjectPage() {
   return (
     <Stack spacing={3}>
       <Button component={RouterLink} to="/" sx={{ alignSelf: 'flex-start' }}>← Zurück zu den Projekten</Button>
-      <Typography variant="h4">{project.name}</Typography>
-      <Typography>{project.description}</Typography>
+      {edit ? (
+        <Paper sx={{ p: 2 }}>
+          <Stack direction="row" spacing={2}>
+            <TextField label="Projektname" size="small" value={edit.name} sx={{ flexGrow: 1 }}
+                       onChange={(e) => setEdit({ ...edit, name: e.target.value })} />
+            <TextField label="Beschreibung" size="small" value={edit.description} sx={{ flexGrow: 2 }}
+                       onChange={(e) => setEdit({ ...edit, description: e.target.value })} />
+            <Button variant="contained" onClick={saveProject} disabled={!edit.name.trim()}>Speichern</Button>
+            <Button onClick={() => setEdit(null)}>Abbrechen</Button>
+          </Stack>
+        </Paper>
+      ) : (
+        <>
+          <Typography variant="h4">{project.name}</Typography>
+          <Typography>{project.description}</Typography>
+          {project.canManage && !project.archived && (
+            <Button sx={{ alignSelf: 'flex-start' }}
+                    onClick={() => setEdit({ name: project.name, description: project.description ?? '' })}>
+              Projekt bearbeiten
+            </Button>
+          )}
+        </>
+      )}
       {error && <Alert severity="error">{error}</Alert>}
 
       <Paper sx={{ p: 2 }}>
