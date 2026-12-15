@@ -10,7 +10,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <>
       <AppBar position="static">
         <Toolbar>
-          <Typography variant="h6" sx={{ mr: 3 }}>Projektmanager</Typography>
+          <Typography variant="h6" sx={{ mr: 3 }}>Projektmanager -Fallstudie an der IU-</Typography>
           <Button color="inherit" component={RouterLink} to="/">Projekte</Button>
           {user?.role === 'ADMIN' && (
             <Button color="inherit" component={RouterLink} to="/users">Benutzer</Button>
