@@ -1,0 +1,17 @@
+﻿# Backend (Maven)
+backend/target/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+backend/data/
+
+# Schriftliche Ausarbeitung nicht veröffentlichen (Plagiatsprüfung)
+abgabe/
